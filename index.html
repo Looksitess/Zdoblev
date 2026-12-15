@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f1e8">
+  <meta name="description" content="Здоблев — магазин булочок, випічки та десертів.">
+  <title>Здоблев — булочки та солодощі</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Здоблев — на головну"><span class="brand-mark">З</span><span>здоблев<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Головна навігація">
+      <a href="#catalog">Каталог</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a>
+    </nav>
+    <button class="cart-button" id="cart-open" type="button" aria-label="Відкрити кошик">Кошик <span id="cart-count">0</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-line"></span> СВІЖА ВИПІЧКА ТА ДЕСЕРТИ</span>
+        <h1>Трохи тепла<br>у кожному <em>шматочку.</em></h1>
+        <p>Булочки, пиріжні та солодощі для маленьких радощів щодня.</p>
+        <a class="primary-button" href="#catalog">Переглянути каталог <span>↗</span></a>
+        <div class="hero-note"><span class="note-icon">✳</span><span>Смачно — це просто.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ілюстрація свіжої випічки">
+        <div class="art-circle"></div><div class="art-label">made with<br>care</div>
+        <div class="pastry pastry-one">🥐</div><div class="pastry pastry-two">🥯</div><div class="pastry pastry-three">🧁</div>
+        <div class="art-caption">Свіжа випічка<br><b>для гарного дня</b></div>
+      </div>
+    </section>
+
+    <section class="catalog-section section-wrap" id="catalog">
+      <div class="section-heading">
+        <div><span class="eyebrow">ЩОСЬ СМАЧНЕНЬКЕ</span><h2>Наш каталог</h2></div>
+        <p>Обери те, що підніме настрій сьогодні.</p>
+      </div>
+      <div class="filter-row" id="filters">
+        <button class="filter active" data-filter="Усе">Усе</button>
+        <button class="filter" data-filter="Булочки">Булочки</button>
+        <button class="filter" data-filter="Пиріжні">Пиріжні</button>
+        <button class="filter" data-filter="Випічка">Випічка</button>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+      <p class="demo-note">Зараз показані демонстраційні позиції. Асортимент і ціни будуть додані після отримання даних магазину.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-stamp">З<br><small>✳</small></div>
+      <div><span class="eyebrow">ПРО ЗДОБЛЕВ</span><h2>Прості радощі,<br><em>зроблені з любов’ю.</em></h2><p>Тут буде історія кондитерської, інформація про випічку та те, що робить магазин особливим.</p></div>
+    </section>
+    <section class="contact-section section-wrap" id="contacts">
+      <div><span class="eyebrow">ЗАЛИШАЙМОСЯ НА ЗВ’ЯЗКУ</span><h2>Є запитання?</h2><p>Контактні дані магазину з’являться тут після налаштування.</p></div>
+      <a class="outline-button" href="#top">На початок ↑</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">З</span><span>здоблев<span class="brand-dot">.</span></span></a><span>Солодкі моменти щодня.</span><a href="admin.html">Адмін-панель</a></footer>
+
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Кошик" aria-hidden="true">
+    <div class="cart-head"><h2>Твій кошик</h2><button id="cart-close" class="icon-button" aria-label="Закрити">✕</button></div>
+    <div id="cart-items" class="cart-items"><p class="empty-cart">Поки що тут порожньо.</p></div>
+    <div class="cart-bottom"><p>Оформлення замовлень буде підключено після налаштування бази магазину.</p><button class="primary-button full-button" type="button" disabled>Замовлення скоро</button></div>
+  </aside>
+  <script src="app.js"></script>
+</body>
+</html>
