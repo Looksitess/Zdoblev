@@ -69,6 +69,6 @@
     <div id="cart-items" class="cart-items"><p class="empty-cart">Поки що тут порожньо.</p></div>
     <div class="cart-bottom"><p id="cart-total">Разом: 0 грн</p><button class="primary-button full-button" id="checkout-open" type="button" disabled>Оформити замовлення</button><form id="checkout-form" hidden><label>Ваше ім’я<input name="customer_name" required minlength="2" maxlength="100" autocomplete="name"></label><label>Телефон<input name="customer_phone" type="tel" required minlength="7" maxlength="25" autocomplete="tel"></label><label>Email (необов’язково)<input name="customer_email" type="email" maxlength="150" autocomplete="email"></label><label>Отримання<select name="fulfillment_method"><option value="pickup">Самовивіз</option><option value="delivery">Доставка</option></select></label><label id="address-field" hidden>Адреса доставки<input name="delivery_address" maxlength="500" autocomplete="street-address"></label><label>Дата отримання (необов’язково)<input name="requested_date" type="date"></label><label>Побажання до замовлення<textarea name="customer_comment" maxlength="1000" rows="3"></textarea></label><label class="honeypot" aria-hidden="true">Не заповнюйте це поле<input name="website" tabindex="-1" autocomplete="off"></label><button class="primary-button full-button" id="checkout-submit" type="submit">Підтвердити замовлення</button><p id="checkout-message" role="status" aria-live="polite"></p></form></div>
   </aside>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
