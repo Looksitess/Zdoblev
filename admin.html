@@ -1,3 +1,42 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f1e8"><title>Адмін-панель — Здоблев</title><link rel="stylesheet" href="styles.css"></head>
-<body><main class="admin-placeholder"><a class="brand" href="index.html"><span class="brand-mark">З</span><span>здоблев<span class="brand-dot">.</span></span></a><section><span class="eyebrow">КЕРУВАННЯ МАГАЗИНОМ</span><h1>Адмін-панель</h1><p>Панель керування ще не підключена. Доступ буде відкрито лише після налаштування захищеного входу та перевірки прав адміністратора.</p><a class="primary-button" href="index.html">Повернутися на сайт</a></section></main><style>.admin-placeholder{min-height:100vh;background:var(--cream);padding:35px 8%}.admin-placeholder section{max-width:520px;margin:15vh auto;background:#fffdf9;padding:48px;border:1px solid var(--line);border-radius:8px}.admin-placeholder h1{font:600 44px "Playfair Display";margin:14px 0}.admin-placeholder p{color:var(--muted);font-size:14px;line-height:1.8}@media(max-width:600px){.admin-placeholder section{padding:28px;margin-top:12vh}}</style></body></html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f1e8"><title>Адмін-панель — Здоблев</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-wrap{max-width:1050px;margin:40px auto;padding:0 20px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.admin-card{background:#fffdf9;border:1px solid var(--line);border-radius:10px;padding:26px;margin:18px 0}.admin-card h2{margin-top:0}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.admin-form label{display:grid;gap:6px;font-size:14px}.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;background:white;font:inherit}.admin-form textarea{min-height:80px}.wide{grid-column:1/-1}.admin-table{width:100%;border-collapse:collapse;font-size:14px}.admin-table th,.admin-table td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}.admin-table-wrap{overflow:auto}.admin-muted{color:var(--muted);line-height:1.6}.admin-error{color:#a13b2c}.admin-ok{color:#276749}.admin-hidden{display:none!important}.admin-actions{display:flex;gap:10px;flex-wrap:wrap}@media(max-width:650px){.admin-form{grid-template-columns:1fr}.admin-head{align-items:flex-start;flex-direction:column}.admin-card{padding:18px}}
+</style>
+</head>
+<body>
+<main class="admin-wrap">
+<header class="admin-head"><a class="brand" href="index.html"><span class="brand-mark">З</span><span>здоблев<span class="brand-dot">.</span></span></a><a href="index.html">← На сайт</a></header>
+<section id="login-card" class="admin-card">
+<span class="eyebrow">КЕРУВАННЯ МАГАЗИНОМ</span><h1>Адмін-панель</h1>
+<p class="admin-muted">Увійдіть через обліковий запис адміністратора. Самостійна реєстрація вимкнена.</p>
+<form id="login-form" class="admin-form">
+<label class="wide">Електронна пошта<input name="email" type="email" autocomplete="username" required></label>
+<label class="wide">Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<div class="wide admin-actions"><button class="primary-button" type="submit">Увійти</button></div>
+</form><p id="login-message" class="admin-muted" role="status"></p>
+</section>
+<section id="dashboard" class="admin-hidden">
+<div class="admin-head"><div><span class="eyebrow">ПАНЕЛЬ КЕРУВАННЯ</span><h1>Вітаємо в адмін-панелі</h1></div><button id="logout" type="button">Вийти</button></div>
+<section class="admin-card"><h2>Додати товар</h2>
+<form id="product-form" class="admin-form">
+<label>Назва товару<input name="name" required maxlength="120"></label>
+<label>Категорія<select name="category_id" required></select></label>
+<label>Ціна, грн<input name="price" type="number" min="0" step="0.01" required></label>
+<label>Вага, г<input name="weight_grams" type="number" min="1"></label>
+<label class="wide">Опис<textarea name="description" maxlength="1000"></textarea></label>
+<label class="wide">Посилання на фото<input name="image_url" type="url" placeholder="https://..."></label>
+<label><span><input name="is_available" type="checkbox" checked> Доступний для замовлення</span></label>
+<label><span><input name="is_featured" type="checkbox"> Рекомендований товар</span></label>
+<div class="wide"><button class="primary-button" type="submit">Зберегти товар</button></div>
+</form><p id="product-message" class="admin-muted" role="status"></p></section>
+<section class="admin-card"><h2>Товари</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Назва</th><th>Ціна</th><th>Статус</th></tr></thead><tbody id="products-body"></tbody></table></div></section>
+<section class="admin-card"><h2>Замовлення</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>№</th><th>Клієнт</th><th>Телефон</th><th>Сума</th><th>Статус</th></tr></thead><tbody id="orders-body"></tbody></table></div></section>
+</section>
+</main>
+<script type="module" src="admin.js"></script>
+</body></html>
