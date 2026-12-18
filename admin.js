@@ -119,7 +119,7 @@ $("#product-form").addEventListener("submit", async (event) => {
       return;
     }
   }
-  event.currentTarget.reset();
+  $("#product-form").reset();
   message("#product-message", "Товар успішно додано.");
   await loadDashboard();
 });
