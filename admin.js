@@ -15,8 +15,8 @@ const message = (selector, text, error = false) => {
   el.className = error ? "admin-error" : "admin-ok";
 };
 const orderStatuses = [
-  ["new", "Нове"], ["confirmed", "Підтверджене"], ["processing", "Готується"],
-  ["shipped", "Передане в доставку"], ["delivered", "Доставлене"], ["cancelled", "Скасоване"]
+  ["new", "Нове"], ["confirmed", "Підтверджене"], ["preparing", "Готується"],
+  ["ready", "Готове до видачі"], ["completed", "Виконане"], ["cancelled", "Скасоване"]
 ];
 let productRows = [];
 let categoryRows = [];
