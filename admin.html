@@ -28,14 +28,17 @@
 <label>Категорія<select name="category_id" required></select></label>
 <label>Ціна, грн<input name="price" type="number" min="0" step="0.01" required></label>
 <label>Вага, г<input name="weight_grams" type="number" min="1"></label>
+<label>Залишок, шт<input name="stock_quantity" type="number" min="0" step="1" value="0"></label>
 <label class="wide">Опис<textarea name="description" maxlength="1000"></textarea></label>
+<label class="wide">Склад<textarea name="composition" maxlength="1000"></textarea></label>
+<label class="wide">Алергени<textarea name="allergens" maxlength="500"></textarea></label>
 <label class="wide">Посилання на фото<input name="image_url" type="url" placeholder="https://..."></label>
 <label><span><input name="is_available" type="checkbox" checked> Доступний для замовлення</span></label>
 <label><span><input name="is_featured" type="checkbox"> Рекомендований товар</span></label>
-<div class="wide"><button class="primary-button" type="submit">Зберегти товар</button></div>
+<div class="wide admin-actions"><button class="primary-button" type="submit" id="product-save">Додати товар</button><button class="outline-button" type="button" id="product-cancel" hidden>Скасувати редагування</button></div>
 </form><p id="product-message" class="admin-muted" role="status"></p></section>
-<section class="admin-card"><h2>Товари</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Назва</th><th>Ціна</th><th>Статус</th></tr></thead><tbody id="products-body"></tbody></table></div></section>
-<section class="admin-card"><h2>Замовлення</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>№</th><th>Клієнт</th><th>Телефон</th><th>Сума</th><th>Статус</th></tr></thead><tbody id="orders-body"></tbody></table></div></section>
+<section class="admin-card"><h2>Товари</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Назва</th><th>Ціна</th><th>Статус</th><th>Дії</th></tr></thead><tbody id="products-body"></tbody></table></div></section>
+<section class="admin-card"><h2>Замовлення</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>№</th><th>Клієнт</th><th>Телефон</th><th>Сума</th><th>Статус / змінити</th></tr></thead><tbody id="orders-body"></tbody></table></div></section>
 </section>
 </main>
 <script type="module" src="admin.js"></script>
