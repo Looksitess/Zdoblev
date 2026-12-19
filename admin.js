@@ -55,13 +55,13 @@ document.querySelectorAll("[data-toggle-password]").forEach((button) => {
 
 $("#forgot-password").addEventListener("click", async () => {
   const emailInput = $("#login-form").querySelector('input[name="email"]');
-  const email = String(emailInput?.value || "").normalize("NFKC").replace(/[\\u200B-\\u200D\\uFEFF]/g, "").trim().toLowerCase();
+  const email = String(emailInput?.value || "").normalize("NFKC").replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toLowerCase();
   if (!email) {
     message("#login-message", "Спочатку введіть електронну пошту.", true);
     emailInput?.focus();
     return;
   }
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     message("#login-message", "Перевірте адресу електронної пошти. Приклад: name@gmail.com", true);
     emailInput?.focus();
     return;
