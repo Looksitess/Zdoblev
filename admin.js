@@ -54,22 +54,34 @@ document.querySelectorAll("[data-toggle-password]").forEach((button) => {
 });
 
 $("#forgot-password").addEventListener("click", async () => {
-  const email = String($("#login-form").elements.email.value || "").trim();
+  const emailInput = $("#login-form").querySelector('input[name="email"]');
+  const email = String(emailInput?.value || "").normalize("NFKC").replace(/[\\u200B-\\u200D\\uFEFF]/g, "").trim().toLowerCase();
   if (!email) {
     message("#login-message", "Спочатку введіть електронну пошту.", true);
-    $("#login-form").elements.email.focus();
+    emailInput?.focus();
     return;
   }
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    message("#login-message", "Перевірте адресу електронної пошти. Приклад: name@gmail.com", true);
+    emailInput?.focus();
+    return;
+  }
+  emailInput.value = email;
   const button = $("#forgot-password");
   button.disabled = true;
   const redirectTo = window.location.origin + window.location.pathname;
-  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
-  if (error) {
-    message("#login-message", "Не вдалося надіслати лист: " + error.message, true);
-  } else {
-    message("#login-message", "Якщо для цієї пошти є обліковий запис, лист для скидання пароля надіслано. Перевірте вхідні та папку «Спам».", false);
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+    if (error) {
+      message("#login-message", "Не вдалося надіслати лист: " + error.message, true);
+    } else {
+      message("#login-message", "Якщо для цієї пошти є обліковий запис, лист для скидання пароля надіслано. Перевірте вхідні та папку «Спам».", false);
+    }
+  } catch (error) {
+    message("#login-message", "Не вдалося надіслати лист. Перевірте адресу та спробуйте ще раз.", true);
+  } finally {
+    button.disabled = false;
   }
-  button.disabled = false;
 });
 
 $("#login-form").addEventListener("submit", async (event) => {
