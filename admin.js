@@ -42,6 +42,36 @@ async function checkAdmin() {
   return true;
 }
 
+document.querySelectorAll("[data-toggle-password]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.togglePassword);
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    button.textContent = show ? "Приховати" : "Показати";
+    button.setAttribute("aria-pressed", String(show));
+    button.setAttribute("aria-label", show ? "Приховати пароль" : "Показати пароль");
+  });
+});
+
+$("#forgot-password").addEventListener("click", async () => {
+  const email = String($("#login-form").elements.email.value || "").trim();
+  if (!email) {
+    message("#login-message", "Спочатку введіть електронну пошту.", true);
+    $("#login-form").elements.email.focus();
+    return;
+  }
+  const button = $("#forgot-password");
+  button.disabled = true;
+  const redirectTo = window.location.origin + window.location.pathname;
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+  if (error) {
+    message("#login-message", "Не вдалося надіслати лист: " + error.message, true);
+  } else {
+    message("#login-message", "Якщо для цієї пошти є обліковий запис, лист для скидання пароля надіслано. Перевірте вхідні та папку «Спам».", false);
+  }
+  button.disabled = false;
+});
+
 $("#login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
@@ -50,10 +80,39 @@ $("#login-form").addEventListener("submit", async (event) => {
     password: String(form.get("password"))
   });
   if (error) {
-    message("#login-message", "Не вдалося увійти. Перевірте пошту та пароль.", true);
+    message("#login-message", "Не вдалося увійти. Перевірте пошту та пароль. Якщо пароль не пам’ятаєте, скористайтеся кнопкою «Забули пароль?».", true);
     return;
   }
   await checkAdmin();
+});
+
+$("#recovery-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = new FormData(event.currentTarget);
+  const password = String(form.get("password") || "");
+  const confirmation = String(form.get("password_confirm") || "");
+  if (password.length < 8) {
+    message("#recovery-message", "Пароль має містити щонайменше 8 символів.", true);
+    return;
+  }
+  if (password !== confirmation) {
+    message("#recovery-message", "Паролі не збігаються. Перевірте обидва поля.", true);
+    return;
+  }
+  const button = $("#save-new-password");
+  button.disabled = true;
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    message("#recovery-message", "Не вдалося змінити пароль: " + error.message, true);
+    button.disabled = false;
+    return;
+  }
+  message("#recovery-message", "Пароль успішно змінено. Тепер увійдіть із новим паролем.", false);
+  await supabase.auth.signOut();
+  $("#password-recovery-card").classList.add("admin-hidden");
+  $("#login-card").classList.remove("admin-hidden");
+  $("#login-form").reset();
+  button.disabled = false;
 });
 
 $("#logout").addEventListener("click", async () => {
@@ -223,6 +282,12 @@ $("#product-form").addEventListener("submit", async (event) => {
 });
 
 supabase.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    $("#login-card").classList.add("admin-hidden");
+    $("#dashboard").classList.add("admin-hidden");
+    $("#password-recovery-card").classList.remove("admin-hidden");
+    $("#new-password").focus();
+  }
   if (event === "SIGNED_OUT") {
     $("#login-card").classList.remove("admin-hidden");
     $("#dashboard").classList.add("admin-hidden");
