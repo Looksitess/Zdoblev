@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f7f1e8"><title>Адмін-панель — Здоблев</title>
 <link rel="stylesheet" href="styles.css">
 <style>
-.admin-wrap{max-width:1050px;margin:40px auto;padding:0 20px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.admin-card{background:#fffdf9;border:1px solid var(--line);border-radius:10px;padding:26px;margin:18px 0}.admin-card h2{margin-top:0}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.admin-form label{display:grid;gap:6px;font-size:14px}.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;background:white;font:inherit}.admin-form textarea{min-height:80px}.wide{grid-column:1/-1}.admin-table{width:100%;border-collapse:collapse;font-size:14px}.admin-table th,.admin-table td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}.admin-table-wrap{overflow:auto}.admin-muted{color:var(--muted);line-height:1.6}.admin-error{color:#a13b2c}.admin-ok{color:#276749}.admin-hidden{display:none!important}.admin-actions{display:flex;gap:10px;flex-wrap:wrap}@media(max-width:650px){.admin-form{grid-template-columns:1fr}.admin-head{align-items:flex-start;flex-direction:column}.admin-card{padding:18px}}
+.admin-wrap{max-width:1050px;margin:40px auto;padding:0 20px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.admin-card{background:#fffdf9;border:1px solid var(--line);border-radius:10px;padding:26px;margin:18px 0}.admin-card h2{margin-top:0}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.admin-form label{display:grid;gap:6px;font-size:14px}.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;background:white;font:inherit}.admin-form textarea{min-height:80px}.wide{grid-column:1/-1}.admin-table{width:100%;border-collapse:collapse;font-size:14px}.admin-table th,.admin-table td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}.admin-table-wrap{overflow:auto}.admin-muted{color:var(--muted);line-height:1.6}.admin-error{color:#a13b2c}.admin-ok{color:#276749}.admin-hidden{display:none!important}.admin-actions{display:flex;gap:10px;flex-wrap:wrap}.password-field{display:flex;gap:8px;align-items:center}.password-field input{flex:1;min-width:0}.password-toggle{white-space:nowrap;padding:10px 13px;border:1px solid var(--line);border-radius:6px;background:#fffdf9;cursor:pointer;font:inherit}@media(max-width:650px){.admin-form{grid-template-columns:1fr}.admin-head{align-items:flex-start;flex-direction:column}.admin-card{padding:18px}.password-field{align-items:stretch;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -16,9 +16,18 @@
 <p class="admin-muted">Увійдіть через обліковий запис адміністратора. Самостійна реєстрація вимкнена.</p>
 <form id="login-form" class="admin-form">
 <label class="wide">Електронна пошта<input name="email" type="email" autocomplete="username" required></label>
-<label class="wide">Пароль<input name="password" type="password" autocomplete="current-password" required></label>
-<div class="wide admin-actions"><button class="primary-button" type="submit">Увійти</button></div>
+<label class="wide">Пароль<span class="password-field"><input id="login-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-toggle-password="login-password" aria-label="Показати пароль" aria-pressed="false">Показати</button></span></label>
+<div class="wide admin-actions"><button class="primary-button" type="submit">Увійти</button><button class="outline-button" id="forgot-password" type="button">Забули пароль?</button></div>
 </form><p id="login-message" class="admin-muted" role="status"></p>
+</section>
+<section id="password-recovery-card" class="admin-card admin-hidden">
+<span class="eyebrow">ВІДНОВЛЕННЯ ДОСТУПУ</span><h1>Створити новий пароль</h1>
+<p class="admin-muted">Посилання підтверджене. Введіть новий пароль для свого облікового запису.</p>
+<form id="recovery-form" class="admin-form">
+<label class="wide">Новий пароль<span class="password-field"><input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" data-toggle-password="new-password" aria-label="Показати пароль" aria-pressed="false">Показати</button></span></label>
+<label class="wide">Повторіть новий пароль<input name="password_confirm" type="password" autocomplete="new-password" minlength="8" required></label>
+<div class="wide admin-actions"><button class="primary-button" type="submit" id="save-new-password">Зберегти новий пароль</button></div>
+</form><p id="recovery-message" class="admin-muted" role="status"></p>
 </section>
 <section id="dashboard" class="admin-hidden">
 <div class="admin-head"><div><span class="eyebrow">ПАНЕЛЬ КЕРУВАННЯ</span><h1>Вітаємо в адмін-панелі</h1></div><button id="logout" type="button">Вийти</button></div>
